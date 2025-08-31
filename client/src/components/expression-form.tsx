@@ -1,0 +1,126 @@
+import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
+import { Shield } from "lucide-react";
+
+interface Artwork {
+  id: string;
+  sentiment: string;
+  mood: string;
+  colors: string[];
+  intensity: number;
+  createdAt: string;
+  likes: number;
+}
+
+export function ExpressionForm() {
+  const [thoughts, setThoughts] = useState("");
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  const createArtworkMutation = useMutation({
+    mutationFn: async (text: string) => {
+      const res = await apiRequest("POST", "/api/artworks", { text });
+      return res.json() as Promise<Artwork>;
+    },
+    onSuccess: (artwork) => {
+      toast({
+        title: "Artwork Created",
+        description: `Your ${artwork.mood} artwork has been created and added to the gallery.`,
+      });
+      setThoughts("");
+      
+      // Trigger artwork canvas update
+      window.dispatchEvent(new CustomEvent('artworkCreated', { detail: artwork }));
+      
+      // Invalidate galleries to show new artwork
+      queryClient.invalidateQueries({ queryKey: ["/api/artworks"] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to create artwork. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (thoughts.trim().length < 10) {
+      toast({
+        title: "Please share more",
+        description: "Tell us a bit more about what's on your mind.",
+        variant: "destructive",
+      });
+      return;
+    }
+    createArtworkMutation.mutate(thoughts.trim());
+  };
+
+  const handleTextareaChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    setThoughts(e.target.value);
+    // Auto-expand textarea
+    e.target.style.height = 'auto';
+    e.target.style.height = Math.min(e.target.scrollHeight, 200) + 'px';
+  };
+
+  return (
+    <div className="space-y-6">
+      <Card className="shadow-sm border border-border">
+        <CardContent className="p-6">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <Label htmlFor="thoughts" className="text-sm font-medium text-foreground mb-3 block">
+                What's on your mind today?
+              </Label>
+              <Textarea
+                id="thoughts"
+                value={thoughts}
+                onChange={handleTextareaChange}
+                placeholder="I've been feeling..."
+                className="min-h-32 resize-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all"
+                data-testid="textarea-thoughts"
+              />
+            </div>
+            
+            <div className="flex items-center justify-between">
+              <p className="text-xs text-muted-foreground flex items-center gap-1">
+                <Shield size={12} />
+                Completely anonymous • No data stored
+              </p>
+              <Button
+                type="submit"
+                disabled={thoughts.trim().length < 10 || createArtworkMutation.isPending}
+                className="bg-primary text-primary-foreground font-medium hover:bg-primary/90 disabled:opacity-50"
+                data-testid="button-create-art"
+              >
+                {createArtworkMutation.isPending ? "Creating..." : "Create Art"}
+              </Button>
+            </div>
+          </form>
+        </CardContent>
+      </Card>
+
+      {/* Supportive Messaging */}
+      <Card className="bg-accent/20 border-accent/30">
+        <CardContent className="p-4">
+          <div className="flex items-start space-x-3">
+            <div className="text-accent mt-1">❤️</div>
+            <div>
+              <h4 className="font-medium text-accent-foreground mb-1">You're not alone</h4>
+              <p className="text-sm text-accent-foreground/80">
+                Your feelings are valid and sharing them takes courage. This space is here for you.
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
