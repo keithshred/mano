@@ -246,9 +246,7 @@ export default function Home() {
             onClick={() => scrollToSection(expressRef)}
             className="bg-primary text-primary-foreground px-8 py-4 text-lg font-medium hover:bg-primary/90"
             data-testid="button-create-first-artwork"
-          >
-            Create Your First Artwork
-          </Button>
+          >Try It Out</Button>
         </div>
       </section>
       {/* Footer */}
