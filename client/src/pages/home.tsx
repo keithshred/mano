@@ -251,7 +251,7 @@ export default function Home() {
                 <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
                   <Palette className="text-primary-foreground" size={12} />
                 </div>
-                <span className="font-semibold text-foreground">Thoughtscape</span>
+                <span className="font-semibold text-foreground">Mano</span>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 Transforming thoughts into art, one expression at a time.
