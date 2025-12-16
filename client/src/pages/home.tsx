@@ -183,10 +183,7 @@ export default function Home() {
           <div className="text-center mb-12">
             <h3 className="text-3xl font-serif text-foreground mb-6">Why Doug Exists</h3>
             <div className="prose prose-lg mx-auto text-muted-foreground">
-              <p className="mb-6 leading-relaxed">
-                Society often expects men to bottle up emotions, but authentic expression is essential for mental health. 
-                Thoughtscape creates a judgment-free environment where vulnerability becomes visual beauty.
-              </p>
+              <p className="mb-6 leading-relaxed">Society expects men to bottle up emotions, but authentic expression is critical for mental, physical and emotional health. Mano creates a judgment-free environment where vulnerability becomes viable & visual.</p>
               <p className="leading-relaxed">Every thought you share contributes to a larger understanding of the masculine experience, breaking down conditioned barriers to self-expression while maintaining total privacy.</p>
             </div>
           </div>
