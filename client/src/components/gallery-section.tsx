@@ -18,7 +18,7 @@ interface Artwork {
   likes: number;
 }
 
-const MOOD_FILTERS = ['all', 'peaceful', 'contemplative', 'hopeful', 'reflective', 'grateful', 'determined'];
+const MOOD_FILTERS = ['all', 'hopeful', 'grateful', 'peaceful', 'anxious', 'frustrated', 'lonely', 'determined'];
 
 export function GallerySection() {
   const [selectedFilter, setSelectedFilter] = useState('all');
