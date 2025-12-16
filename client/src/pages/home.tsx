@@ -73,8 +73,7 @@ export default function Home() {
           <h2 className="text-4xl md:text-6xl font-light text-foreground mb-6 font-serif">
             Transform Your <span className="text-primary">Thoughts</span> Into Art
           </h2>
-          <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">An anonymous space to share your inner world. 
-          Doug helps men clear the clutter, reconnect to strength, and find purpose in the pain.</p>
+          <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">An anonymous space to share your inner world. Doug helps men clear the clutter, reconnect to strength, and discover purpose in pain.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button
               onClick={() => scrollToSection(expressRef)}
