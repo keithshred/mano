@@ -83,7 +83,7 @@ export default function Home() {
               onClick={() => scrollToSection(galleryRef)}
               className="border-border text-foreground px-8 py-3 font-medium hover:bg-muted"
               data-testid="button-view-gallery"
-            >How does it work?</Button>
+            >See Examples</Button>
           </div>
         </div>
       </section>
