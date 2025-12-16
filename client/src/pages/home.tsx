@@ -174,9 +174,7 @@ export default function Home() {
                 <Heart className="text-secondary-foreground" size={32} />
               </div>
               <h4 className="text-lg font-medium text-foreground">Validation Through Art</h4>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                Every feeling creates something beautiful, reinforcing that your emotional experience has value.
-              </p>
+              <p className="text-muted-foreground text-sm leading-relaxed">Every feeling creates something purposeful, reinforcing that your full inner world has value.</p>
             </div>
           </div>
         </div>
