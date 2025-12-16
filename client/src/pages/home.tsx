@@ -102,7 +102,7 @@ export default function Home() {
               <Card className="bg-muted">
                 <CardContent className="p-4">
                   <h5 className="font-medium text-foreground mb-2">About Your Artwork</h5>
-                  <p className="text-sm text-muted-foreground leading-relaxed">Your artwork will reflect the depth and complexity of your thoughts through carefully chosen colors, forms, and patterns. No two are alike!</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">Your artwork reflects the depth and complexity of your share through carefully chosen colors, forms, and patterns. No two are alike!</p>
                 </CardContent>
               </Card>
             </div>
