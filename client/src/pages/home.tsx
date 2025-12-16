@@ -143,7 +143,7 @@ export default function Home() {
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h3 className="text-3xl font-serif text-foreground mb-4">A Space for Savage Self-Expression</h3>
-            <p className="text-muted-foreground max-w-2xl mx-auto">Designed specifically to welcome total mental & emotional expression without judgment.</p>
+            <p className="text-muted-foreground max-w-2xl mx-auto">Designed specifically to welcome the full expression of the male experience. Nothing off-limits. Everything anonymous. </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
