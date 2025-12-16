@@ -47,9 +47,7 @@ export default function Home() {
               onClick={() => scrollToSection(expressRef)}
               className="text-muted-foreground hover:text-foreground transition-colors"
               data-testid="nav-express"
-            >
-              Express
-            </button>
+            >Share</button>
             <button
               onClick={() => scrollToSection(galleryRef)}
               className="text-muted-foreground hover:text-foreground transition-colors"
