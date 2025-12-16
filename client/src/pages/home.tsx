@@ -40,7 +40,7 @@ export default function Home() {
             <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
               <Palette className="text-primary-foreground" size={16} />
             </div>
-            <h1 className="text-xl font-semibold text-foreground">Doug: An Anonymous Space for Men</h1>
+            <h1 className="text-xl font-semibold text-foreground">Mano: An Anonymous Space for Men</h1>
           </div>
           <nav className="hidden md:flex items-center space-x-6">
             <button
