@@ -76,9 +76,7 @@ export function ExpressionForm() {
         <CardContent className="p-6">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <Label htmlFor="thoughts" className="text-sm font-medium text-foreground mb-3 block">
-                What's on your mind today?
-              </Label>
+              <Label htmlFor="thoughts" className="text-sm font-medium text-foreground mb-3 block">What do you need to share?</Label>
               <Textarea
                 id="thoughts"
                 value={thoughts}
@@ -106,7 +104,6 @@ export function ExpressionForm() {
           </form>
         </CardContent>
       </Card>
-
       {/* Supportive Messaging */}
       <Card className="bg-accent/20 border-accent/30">
         <CardContent className="p-4">
