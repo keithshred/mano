@@ -240,7 +240,7 @@ export default function Home() {
       {/* CTA Section */}
       <section className="py-16 px-4 bg-primary/5">
         <div className="container mx-auto max-w-4xl text-center">
-          <h3 className="text-3xl font-serif text-foreground mb-4">Ready to Express Yourself?</h3>
+          <h3 className="text-3xl font-serif text-foreground mb-4">Ready to try it out?</h3>
           <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
             Join thousands of others who have found peace in authentic expression. Your thoughts matter, and they're beautiful.
           </p>
