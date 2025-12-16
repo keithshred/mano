@@ -5,329 +5,375 @@ interface Artwork {
   intensity: number;
 }
 
+interface HSLColor {
+  h: number;
+  s: number;
+  l: number;
+}
+
+const VIBRANT_PALETTES: Record<string, HSLColor[]> = {
+  hopeful: [
+    { h: 35, s: 95, l: 55 },   // bright orange
+    { h: 210, s: 85, l: 55 },  // vibrant blue
+    { h: 280, s: 70, l: 60 },  // purple
+    { h: 170, s: 75, l: 45 },  // teal
+    { h: 45, s: 90, l: 60 },   // golden yellow
+    { h: 320, s: 75, l: 55 },  // magenta
+  ],
+  grateful: [
+    { h: 25, s: 90, l: 50 },   // warm orange
+    { h: 200, s: 80, l: 50 },  // ocean blue
+    { h: 140, s: 65, l: 45 },  // forest green
+    { h: 300, s: 60, l: 55 },  // soft purple
+    { h: 50, s: 85, l: 55 },   // sunshine yellow
+    { h: 180, s: 70, l: 50 },  // cyan
+  ],
+  peaceful: [
+    { h: 220, s: 75, l: 60 },  // serene blue
+    { h: 280, s: 55, l: 65 },  // lavender
+    { h: 170, s: 60, l: 55 },  // mint
+    { h: 320, s: 50, l: 70 },  // soft pink
+    { h: 45, s: 70, l: 65 },   // soft gold
+    { h: 200, s: 65, l: 55 },  // sky blue
+  ],
+  anxious: [
+    { h: 260, s: 70, l: 50 },  // deep purple
+    { h: 200, s: 80, l: 45 },  // intense blue
+    { h: 35, s: 85, l: 50 },   // amber
+    { h: 340, s: 65, l: 55 },  // rose
+    { h: 180, s: 60, l: 45 },  // dark teal
+    { h: 290, s: 55, l: 60 },  // orchid
+  ],
+  frustrated: [
+    { h: 15, s: 90, l: 50 },   // fiery red-orange
+    { h: 280, s: 75, l: 45 },  // deep violet
+    { h: 200, s: 85, l: 40 },  // cobalt blue
+    { h: 45, s: 95, l: 50 },   // intense yellow
+    { h: 320, s: 80, l: 50 },  // hot pink
+    { h: 160, s: 70, l: 40 },  // dark green
+  ],
+  lonely: [
+    { h: 220, s: 60, l: 50 },  // melancholy blue
+    { h: 280, s: 50, l: 55 },  // muted purple
+    { h: 200, s: 55, l: 60 },  // soft blue
+    { h: 340, s: 45, l: 60 },  // dusty rose
+    { h: 30, s: 60, l: 55 },   // warm peach
+    { h: 170, s: 50, l: 50 },  // sage
+  ],
+  determined: [
+    { h: 220, s: 90, l: 50 },  // bold blue
+    { h: 30, s: 95, l: 55 },   // power orange
+    { h: 120, s: 70, l: 40 },  // strong green
+    { h: 0, s: 80, l: 50 },    // determined red
+    { h: 280, s: 70, l: 50 },  // purple
+    { h: 50, s: 90, l: 50 },   // golden
+  ],
+  contemplative: [
+    { h: 240, s: 50, l: 55 },  // thoughtful blue
+    { h: 290, s: 45, l: 60 },  // soft violet
+    { h: 180, s: 55, l: 50 },  // calm teal
+    { h: 30, s: 55, l: 60 },   // warm tan
+    { h: 200, s: 60, l: 55 },  // sky blue
+    { h: 320, s: 40, l: 65 },  // light pink
+  ],
+};
+
 export async function generateArtwork(canvas: HTMLCanvasElement, artwork: Artwork): Promise<void> {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
   const { width, height } = canvas;
-  
-  // Clear canvas
   ctx.clearRect(0, 0, width, height);
   
-  // Parse HSL colors for manipulation
-  const colors = artwork.colors.map(parseHSL);
+  const palette = VIBRANT_PALETTES[artwork.mood] || VIBRANT_PALETTES.contemplative;
+  const colors = [...palette].sort(() => Math.random() - 0.5);
   
-  // Generate artwork based on sentiment and mood
-  switch (artwork.sentiment) {
-    case 'positive':
-      await generatePositiveArtwork(ctx, width, height, colors, artwork);
-      break;
-    case 'negative':
-      await generateNegativeArtwork(ctx, width, height, colors, artwork);
-      break;
-    case 'contemplative':
-      await generateContemplativeArtwork(ctx, width, height, colors, artwork);
-      break;
-    case 'determined':
-      await generateDeterminedArtwork(ctx, width, height, colors, artwork);
-      break;
-    default:
-      await generateDefaultArtwork(ctx, width, height, colors, artwork);
-  }
+  drawBaseLayer(ctx, width, height, colors);
+  drawGeometricShapes(ctx, width, height, colors, artwork.intensity);
+  drawOrganicForms(ctx, width, height, colors, artwork.intensity);
+  drawDynamicStrokes(ctx, width, height, colors, artwork.intensity);
+  drawAccentDetails(ctx, width, height, colors, artwork);
+  drawTextureOverlay(ctx, width, height, colors);
 }
 
-function parseHSL(hslString: string): { h: number; s: number; l: number } {
-  const match = hslString.match(/hsl\((\d+),\s*(\d+)%,\s*(\d+)%\)/);
-  if (!match) return { h: 200, s: 25, l: 65 };
-  
-  return {
-    h: parseInt(match[1]),
-    s: parseInt(match[2]),
-    l: parseInt(match[3])
-  };
+function hslToString(color: HSLColor, alpha = 1): string {
+  return `hsla(${color.h}, ${color.s}%, ${color.l}%, ${alpha})`;
 }
 
-function hslToString(h: number, s: number, l: number, a = 1): string {
-  return `hsla(${h}, ${s}%, ${l}%, ${a})`;
-}
-
-async function generatePositiveArtwork(
-  ctx: CanvasRenderingContext2D, 
-  width: number, 
-  height: number, 
-  colors: any[], 
-  artwork: Artwork
-): Promise<void> {
-  // Flowing, upward patterns for positive emotions
-  const centerX = width / 2;
-  const centerY = height / 2;
-  
-  // Background gradient
-  const bgGradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, Math.max(width, height) / 2);
-  bgGradient.addColorStop(0, hslToString(colors[0].h, colors[0].s, colors[0].l + 10, 0.3));
-  bgGradient.addColorStop(1, hslToString(colors[1].h, colors[1].s, colors[1].l, 0.1));
-  
-  ctx.fillStyle = bgGradient;
-  ctx.fillRect(0, 0, width, height);
-  
-  // Flowing shapes
-  const numShapes = Math.floor(artwork.intensity / 10) + 3;
-  
-  for (let i = 0; i < numShapes; i++) {
-    const color = colors[i % colors.length];
-    const alpha = 0.6 - (i * 0.1);
-    
-    ctx.fillStyle = hslToString(color.h, color.s, color.l, alpha);
-    ctx.beginPath();
-    
-    const startX = (width / numShapes) * i + Math.random() * 100;
-    const startY = height * 0.8 + Math.random() * 100;
-    
-    // Create flowing, organic shapes
-    ctx.moveTo(startX, startY);
-    for (let j = 0; j < 6; j++) {
-      const controlX = startX + Math.sin(j) * 150 + Math.random() * 100;
-      const controlY = startY - j * 80 + Math.random() * 50;
-      const endX = startX + Math.sin(j + 1) * 150 + Math.random() * 100;
-      const endY = startY - (j + 1) * 80 + Math.random() * 50;
-      
-      ctx.quadraticCurveTo(controlX, controlY, endX, endY);
-    }
-    
-    ctx.fill();
-  }
-  
-  // Add sparkle effects for joyful moods
-  if (artwork.mood === 'joyful' || artwork.mood === 'excited') {
-    for (let i = 0; i < 20; i++) {
-      const x = Math.random() * width;
-      const y = Math.random() * height;
-      const size = Math.random() * 4 + 1;
-      
-      ctx.fillStyle = hslToString(colors[0].h, colors[0].s, 90, 0.8);
-      ctx.beginPath();
-      ctx.arc(x, y, size, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-}
-
-async function generateNegativeArtwork(
-  ctx: CanvasRenderingContext2D, 
-  width: number, 
-  height: number, 
-  colors: any[], 
-  artwork: Artwork
-): Promise<void> {
-  // Gentle, supportive patterns for difficult emotions
-  const centerX = width / 2;
-  const centerY = height / 2;
-  
-  // Soft background
-  const bgGradient = ctx.createLinearGradient(0, 0, 0, height);
-  bgGradient.addColorStop(0, hslToString(colors[0].h, Math.max(colors[0].s - 10, 10), colors[0].l + 15, 0.2));
-  bgGradient.addColorStop(1, hslToString(colors[1].h, Math.max(colors[1].s - 10, 10), colors[1].l + 5, 0.3));
-  
-  ctx.fillStyle = bgGradient;
-  ctx.fillRect(0, 0, width, height);
-  
-  // Gentle, embracing circles
-  const numCircles = Math.floor(artwork.intensity / 15) + 2;
-  
-  for (let i = 0; i < numCircles; i++) {
-    const color = colors[i % colors.length];
-    const radius = 50 + Math.random() * 100;
-    const x = Math.random() * width;
-    const y = Math.random() * height;
-    
-    const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
-    gradient.addColorStop(0, hslToString(color.h, color.s, color.l + 10, 0.4));
-    gradient.addColorStop(1, hslToString(color.h, color.s, color.l, 0.1));
-    
-    ctx.fillStyle = gradient;
-    ctx.beginPath();
-    ctx.arc(x, y, radius, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  
-  // Add gentle waves for comfort
-  ctx.strokeStyle = hslToString(colors[0].h, colors[0].s, colors[0].l, 0.3);
-  ctx.lineWidth = 2;
-  
-  for (let i = 0; i < 3; i++) {
-    ctx.beginPath();
-    const yOffset = height * 0.3 + i * 100;
-    
-    ctx.moveTo(0, yOffset);
-    for (let x = 0; x < width; x += 20) {
-      const y = yOffset + Math.sin(x * 0.01 + i) * 30;
-      ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-  }
-}
-
-async function generateContemplativeArtwork(
-  ctx: CanvasRenderingContext2D, 
-  width: number, 
-  height: number, 
-  colors: any[], 
-  artwork: Artwork
-): Promise<void> {
-  // Spiral and geometric patterns for contemplation
-  const centerX = width / 2;
-  const centerY = height / 2;
-  
-  // Subtle background
-  ctx.fillStyle = hslToString(colors[0].h, colors[0].s - 5, colors[0].l + 5, 0.1);
-  ctx.fillRect(0, 0, width, height);
-  
-  // Contemplative spiral
-  ctx.strokeStyle = hslToString(colors[1].h, colors[1].s, colors[1].l, 0.6);
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  
-  const maxRadius = Math.min(width, height) * 0.3;
-  const spiralTurns = 5;
-  
-  for (let angle = 0; angle < spiralTurns * Math.PI * 2; angle += 0.1) {
-    const radius = (angle / (spiralTurns * Math.PI * 2)) * maxRadius;
-    const x = centerX + Math.cos(angle) * radius;
-    const y = centerY + Math.sin(angle) * radius;
-    
-    if (angle === 0) {
-      ctx.moveTo(x, y);
-    } else {
-      ctx.lineTo(x, y);
-    }
-  }
-  ctx.stroke();
-  
-  // Geometric meditation patterns
-  const numPatterns = Math.floor(artwork.intensity / 20) + 2;
-  
-  for (let i = 0; i < numPatterns; i++) {
-    const color = colors[i % colors.length];
-    const size = 30 + Math.random() * 40;
-    const x = Math.random() * width;
-    const y = Math.random() * height;
-    
-    ctx.strokeStyle = hslToString(color.h, color.s, color.l, 0.4);
-    ctx.lineWidth = 1;
-    
-    // Draw geometric shapes
-    ctx.beginPath();
-    for (let j = 0; j < 6; j++) {
-      const angle = (j / 6) * Math.PI * 2;
-      const pointX = x + Math.cos(angle) * size;
-      const pointY = y + Math.sin(angle) * size;
-      
-      if (j === 0) {
-        ctx.moveTo(pointX, pointY);
-      } else {
-        ctx.lineTo(pointX, pointY);
-      }
-    }
-    ctx.closePath();
-    ctx.stroke();
-  }
-}
-
-async function generateDeterminedArtwork(
-  ctx: CanvasRenderingContext2D, 
-  width: number, 
-  height: number, 
-  colors: any[], 
-  artwork: Artwork
-): Promise<void> {
-  // Strong, directional patterns for determination
-  const centerX = width / 2;
-  const centerY = height / 2;
-  
-  // Dynamic background
-  const bgGradient = ctx.createLinearGradient(0, height, width, 0);
-  bgGradient.addColorStop(0, hslToString(colors[0].h, colors[0].s, colors[0].l - 5, 0.2));
-  bgGradient.addColorStop(1, hslToString(colors[1].h, colors[1].s + 10, colors[1].l, 0.3));
-  
-  ctx.fillStyle = bgGradient;
-  ctx.fillRect(0, 0, width, height);
-  
-  // Strong directional lines
-  const numLines = Math.floor(artwork.intensity / 8) + 5;
-  
-  for (let i = 0; i < numLines; i++) {
-    const color = colors[i % colors.length];
-    const startX = Math.random() * width * 0.3;
-    const startY = height * 0.7 + Math.random() * height * 0.3;
-    const endX = width * 0.7 + Math.random() * width * 0.3;
-    const endY = Math.random() * height * 0.3;
-    
-    const gradient = ctx.createLinearGradient(startX, startY, endX, endY);
-    gradient.addColorStop(0, hslToString(color.h, color.s, color.l, 0.3));
-    gradient.addColorStop(1, hslToString(color.h, color.s + 10, color.l + 10, 0.7));
-    
-    ctx.strokeStyle = gradient;
-    ctx.lineWidth = 5 + Math.random() * 3;
-    ctx.beginPath();
-    ctx.moveTo(startX, startY);
-    ctx.lineTo(endX, endY);
-    ctx.stroke();
-  }
-  
-  // Add power symbols for strong determination
-  if (artwork.mood === 'strong' || artwork.mood === 'motivated') {
-    const symbolSize = 40;
-    
-    for (let i = 0; i < 3; i++) {
-      const x = Math.random() * (width - symbolSize) + symbolSize / 2;
-      const y = Math.random() * (height - symbolSize) + symbolSize / 2;
-      
-      ctx.fillStyle = hslToString(colors[0].h, colors[0].s + 15, colors[0].l - 10, 0.6);
-      ctx.beginPath();
-      
-      // Draw upward arrow
-      ctx.moveTo(x, y + symbolSize / 2);
-      ctx.lineTo(x - symbolSize / 3, y);
-      ctx.lineTo(x - symbolSize / 6, y);
-      ctx.lineTo(x - symbolSize / 6, y - symbolSize / 2);
-      ctx.lineTo(x + symbolSize / 6, y - symbolSize / 2);
-      ctx.lineTo(x + symbolSize / 6, y);
-      ctx.lineTo(x + symbolSize / 3, y);
-      ctx.closePath();
-      ctx.fill();
-    }
-  }
-}
-
-async function generateDefaultArtwork(
-  ctx: CanvasRenderingContext2D, 
-  width: number, 
-  height: number, 
-  colors: any[], 
-  artwork: Artwork
-): Promise<void> {
-  // Default gentle pattern
-  const centerX = width / 2;
-  const centerY = height / 2;
-  
-  // Simple gradient background
-  const gradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, Math.max(width, height) / 2);
-  gradient.addColorStop(0, hslToString(colors[0].h, colors[0].s, colors[0].l, 0.3));
-  gradient.addColorStop(1, hslToString(colors[1].h, colors[1].s, colors[1].l, 0.1));
+function drawBaseLayer(ctx: CanvasRenderingContext2D, width: number, height: number, colors: HSLColor[]): void {
+  const gradient = ctx.createLinearGradient(0, 0, width, height);
+  gradient.addColorStop(0, hslToString(colors[0], 0.9));
+  gradient.addColorStop(0.5, hslToString(colors[1], 0.85));
+  gradient.addColorStop(1, hslToString(colors[2], 0.9));
   
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, width, height);
   
-  // Simple flowing shapes
-  for (let i = 0; i < 5; i++) {
-    const color = colors[i % colors.length];
-    const radius = 30 + Math.random() * 50;
+  for (let i = 0; i < 8; i++) {
     const x = Math.random() * width;
     const y = Math.random() * height;
+    const radius = 80 + Math.random() * 150;
+    const color = colors[Math.floor(Math.random() * colors.length)];
     
-    ctx.fillStyle = hslToString(color.h, color.s, color.l, 0.4);
+    const radGrad = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    radGrad.addColorStop(0, hslToString(color, 0.6));
+    radGrad.addColorStop(1, hslToString(color, 0));
+    
+    ctx.fillStyle = radGrad;
+    ctx.fillRect(0, 0, width, height);
+  }
+}
+
+function drawGeometricShapes(ctx: CanvasRenderingContext2D, width: number, height: number, colors: HSLColor[], intensity: number): void {
+  const numShapes = 12 + Math.floor(intensity / 8);
+  
+  for (let i = 0; i < numShapes; i++) {
+    const color = colors[i % colors.length];
+    const alpha = 0.4 + Math.random() * 0.4;
+    const shapeType = Math.floor(Math.random() * 5);
+    
+    ctx.fillStyle = hslToString(color, alpha);
+    ctx.strokeStyle = hslToString({ ...color, l: color.l - 15 }, alpha + 0.2);
+    ctx.lineWidth = 2 + Math.random() * 4;
+    
+    const x = Math.random() * width;
+    const y = Math.random() * height;
+    const size = 40 + Math.random() * 120;
+    
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(Math.random() * Math.PI * 2);
+    
     ctx.beginPath();
-    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    
+    switch (shapeType) {
+      case 0: // Rectangle
+        ctx.rect(-size/2, -size/3, size, size * 0.6);
+        break;
+      case 1: // Triangle
+        ctx.moveTo(0, -size/2);
+        ctx.lineTo(size/2, size/2);
+        ctx.lineTo(-size/2, size/2);
+        ctx.closePath();
+        break;
+      case 2: // Parallelogram
+        ctx.moveTo(-size/2 + size*0.2, -size/3);
+        ctx.lineTo(size/2 + size*0.2, -size/3);
+        ctx.lineTo(size/2 - size*0.2, size/3);
+        ctx.lineTo(-size/2 - size*0.2, size/3);
+        ctx.closePath();
+        break;
+      case 3: // Pentagon
+        for (let j = 0; j < 5; j++) {
+          const angle = (j / 5) * Math.PI * 2 - Math.PI / 2;
+          const px = Math.cos(angle) * size/2;
+          const py = Math.sin(angle) * size/2;
+          if (j === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        break;
+      case 4: // Diamond
+        ctx.moveTo(0, -size/2);
+        ctx.lineTo(size/3, 0);
+        ctx.lineTo(0, size/2);
+        ctx.lineTo(-size/3, 0);
+        ctx.closePath();
+        break;
+    }
+    
+    ctx.fill();
+    if (Math.random() > 0.5) ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function drawOrganicForms(ctx: CanvasRenderingContext2D, width: number, height: number, colors: HSLColor[], intensity: number): void {
+  const numForms = 6 + Math.floor(intensity / 12);
+  
+  for (let i = 0; i < numForms; i++) {
+    const color = colors[i % colors.length];
+    const alpha = 0.3 + Math.random() * 0.5;
+    
+    ctx.fillStyle = hslToString(color, alpha);
+    ctx.beginPath();
+    
+    const startX = Math.random() * width;
+    const startY = Math.random() * height;
+    const points = 5 + Math.floor(Math.random() * 5);
+    
+    ctx.moveTo(startX, startY);
+    
+    for (let j = 0; j < points; j++) {
+      const cp1x = startX + (Math.random() - 0.5) * 200;
+      const cp1y = startY + (Math.random() - 0.5) * 200;
+      const cp2x = startX + (Math.random() - 0.5) * 200;
+      const cp2y = startY + (Math.random() - 0.5) * 200;
+      const endX = startX + (Math.random() - 0.5) * 150;
+      const endY = startY + (Math.random() - 0.5) * 150;
+      
+      ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, endX, endY);
+    }
+    
+    ctx.closePath();
     ctx.fill();
   }
+}
+
+function drawDynamicStrokes(ctx: CanvasRenderingContext2D, width: number, height: number, colors: HSLColor[], intensity: number): void {
+  const numStrokes = 8 + Math.floor(intensity / 10);
+  
+  for (let i = 0; i < numStrokes; i++) {
+    const color = colors[i % colors.length];
+    const darkerColor = { ...color, l: Math.max(color.l - 30, 15) };
+    
+    ctx.strokeStyle = hslToString(darkerColor, 0.7 + Math.random() * 0.3);
+    ctx.lineWidth = 4 + Math.random() * 12;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    
+    ctx.beginPath();
+    
+    const startX = Math.random() * width;
+    const startY = Math.random() * height;
+    
+    ctx.moveTo(startX, startY);
+    
+    const segments = 3 + Math.floor(Math.random() * 4);
+    for (let j = 0; j < segments; j++) {
+      const cpx = startX + (Math.random() - 0.5) * 300;
+      const cpy = startY + (Math.random() - 0.5) * 300;
+      const endx = startX + (Math.random() - 0.5) * 250;
+      const endy = startY + (Math.random() - 0.5) * 250;
+      
+      ctx.quadraticCurveTo(cpx, cpy, endx, endy);
+    }
+    
+    ctx.stroke();
+  }
+  
+  // Add crossing lines like harness straps
+  const numCrossings = 3 + Math.floor(Math.random() * 3);
+  for (let i = 0; i < numCrossings; i++) {
+    ctx.strokeStyle = `rgba(20, 20, 25, ${0.6 + Math.random() * 0.3})`;
+    ctx.lineWidth = 8 + Math.random() * 10;
+    
+    ctx.beginPath();
+    const startX = Math.random() * width * 0.3;
+    const startY = Math.random() * height;
+    const endX = width * 0.7 + Math.random() * width * 0.3;
+    const endY = Math.random() * height;
+    
+    const midX = (startX + endX) / 2 + (Math.random() - 0.5) * 100;
+    const midY = (startY + endY) / 2 + (Math.random() - 0.5) * 100;
+    
+    ctx.moveTo(startX, startY);
+    ctx.quadraticCurveTo(midX, midY, endX, endY);
+    ctx.stroke();
+  }
+}
+
+function drawAccentDetails(ctx: CanvasRenderingContext2D, width: number, height: number, colors: HSLColor[], artwork: Artwork): void {
+  // Small bright accents
+  const numAccents = 15 + Math.floor(artwork.intensity / 5);
+  
+  for (let i = 0; i < numAccents; i++) {
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const brightColor = { ...color, s: Math.min(color.s + 20, 100), l: Math.min(color.l + 15, 80) };
+    
+    const x = Math.random() * width;
+    const y = Math.random() * height;
+    const size = 3 + Math.random() * 12;
+    
+    ctx.fillStyle = hslToString(brightColor, 0.8);
+    ctx.beginPath();
+    
+    if (Math.random() > 0.5) {
+      ctx.arc(x, y, size, 0, Math.PI * 2);
+    } else {
+      ctx.rect(x - size/2, y - size/2, size, size);
+    }
+    ctx.fill();
+  }
+  
+  // Striped patterns
+  if (Math.random() > 0.4) {
+    const stripeX = Math.random() * width * 0.6 + width * 0.2;
+    const stripeWidth = 20 + Math.random() * 40;
+    const numStripes = 5 + Math.floor(Math.random() * 5);
+    
+    for (let i = 0; i < numStripes; i++) {
+      const color = colors[i % 2 === 0 ? 0 : 3];
+      ctx.fillStyle = hslToString(color, 0.6);
+      ctx.fillRect(stripeX + i * stripeWidth * 0.3, 0, stripeWidth * 0.25, height);
+    }
+  }
+  
+  // Mood-specific embellishments
+  if (artwork.mood === 'hopeful' || artwork.mood === 'grateful') {
+    for (let i = 0; i < 8; i++) {
+      const x = Math.random() * width;
+      const y = Math.random() * height;
+      const size = 15 + Math.random() * 25;
+      
+      ctx.strokeStyle = hslToString({ h: 45, s: 90, l: 70 }, 0.6);
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      
+      for (let j = 0; j < 4; j++) {
+        const angle = (j / 4) * Math.PI * 2;
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + Math.cos(angle) * size, y + Math.sin(angle) * size);
+      }
+      ctx.stroke();
+    }
+  }
+  
+  if (artwork.mood === 'frustrated' || artwork.mood === 'anxious') {
+    for (let i = 0; i < 5; i++) {
+      const x = Math.random() * width;
+      const y = Math.random() * height;
+      
+      ctx.strokeStyle = hslToString(colors[4], 0.5);
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      
+      for (let j = 0; j < 8; j++) {
+        const angle = (j / 8) * Math.PI * 2;
+        const innerRadius = 10;
+        const outerRadius = 25 + Math.random() * 15;
+        
+        if (j % 2 === 0) {
+          ctx.lineTo(x + Math.cos(angle) * outerRadius, y + Math.sin(angle) * outerRadius);
+        } else {
+          ctx.lineTo(x + Math.cos(angle) * innerRadius, y + Math.sin(angle) * innerRadius);
+        }
+      }
+      ctx.closePath();
+      ctx.stroke();
+    }
+  }
+}
+
+function drawTextureOverlay(ctx: CanvasRenderingContext2D, width: number, height: number, colors: HSLColor[]): void {
+  // Add subtle noise/texture
+  for (let i = 0; i < 200; i++) {
+    const x = Math.random() * width;
+    const y = Math.random() * height;
+    const size = 1 + Math.random() * 3;
+    
+    ctx.fillStyle = `rgba(255, 255, 255, ${0.05 + Math.random() * 0.1})`;
+    ctx.fillRect(x, y, size, size);
+  }
+  
+  // Vignette effect
+  const vignette = ctx.createRadialGradient(
+    width / 2, height / 2, 0,
+    width / 2, height / 2, Math.max(width, height) * 0.7
+  );
+  vignette.addColorStop(0, 'rgba(0, 0, 0, 0)');
+  vignette.addColorStop(1, 'rgba(0, 0, 0, 0.15)');
+  
+  ctx.fillStyle = vignette;
+  ctx.fillRect(0, 0, width, height);
 }

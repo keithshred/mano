@@ -288,7 +288,7 @@ export default function Home() {
 
           <div className="border-t border-border mt-8 pt-8 text-center">
             <p className="text-sm text-muted-foreground">
-              © 2024 Thoughtscape. Creating safe spaces for authentic expression.
+              © 2024 Mano. Creating safe spaces for authentic expression.
             </p>
           </div>
         </div>
