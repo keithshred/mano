@@ -191,10 +191,7 @@ export default function Home() {
                 Society often expects men to bottle up emotions, but authentic expression is essential for mental health. 
                 Thoughtscape creates a judgment-free environment where vulnerability becomes visual beauty.
               </p>
-              <p className="leading-relaxed">
-                Every thought you share contributes to a larger understanding of the human experience, 
-                helping break down barriers around emotional expression while maintaining complete privacy.
-              </p>
+              <p className="leading-relaxed">Every thought you share contributes to a larger understanding of the masculine experience, breaking down conditioned barriers to self-expression while maintaining total privacy.</p>
             </div>
           </div>
 
