@@ -92,9 +92,7 @@ export default function Home() {
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h3 className="text-3xl font-serif text-foreground mb-4">Get it out, and get on with life.</h3>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Share what's on your mind. Your thoughts are safe here and will be transformed into unique artwork that reflects your inner experience.
-            </p>
+            <p className="text-muted-foreground max-w-2xl mx-auto">Nothing is off-limits, and everything is kept 100% anonymous. Share what's happening inside you with savage honesty (you'll be glad you did.)</p>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-12 items-start">
