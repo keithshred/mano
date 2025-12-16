@@ -75,9 +75,7 @@ export function GallerySection() {
       <div className="container mx-auto max-w-7xl">
         <div className="text-center mb-12">
           <h3 className="text-3xl font-serif text-foreground mb-4">Community Gallery</h3>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Explore the collective emotional landscape. Each piece represents someone's authentic moment of vulnerability and strength.
-          </p>
+          <p className="text-muted-foreground max-w-2xl mx-auto">Explore the current collective landscape. Each piece represents someone's authentic moment of vulnerability, and subsequent strength.</p>
         </div>
 
         {/* Gallery Filter */}
@@ -162,7 +160,6 @@ export function GallerySection() {
           </Button>
         </div>
       </div>
-
       {/* Artwork Modal */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-hidden">
