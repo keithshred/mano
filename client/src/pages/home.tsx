@@ -217,7 +217,7 @@ export default function Home() {
                   <div className="w-6 h-6 rounded-full bg-secondary text-secondary-foreground flex items-center justify-center text-xs font-medium">3</div>
                   <div>
                     <p className="font-medium text-foreground">Join the Gallery</p>
-                    <p className="text-sm text-muted-foreground">Your anonymous artwork joins our collective emotional landscape.</p>
+                    <p className="text-sm text-muted-foreground">Your anonymous artwork joins our collective landscape.</p>
                   </div>
                 </div>
               </div>
