@@ -96,7 +96,7 @@ export default function Home() {
       <section ref={expressRef} className="py-16 px-4 bg-muted/30">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12">
-            <h3 className="text-3xl font-serif text-foreground mb-4">Express Yourself</h3>
+            <h3 className="text-3xl font-serif text-foreground mb-4">Get it out, and get on with life.</h3>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               Share what's on your mind. Your thoughts are safe here and will be transformed into unique artwork that reflects your inner experience.
             </p>
