@@ -98,7 +98,7 @@ export function ExpressionForm() {
                 className="bg-primary text-primary-foreground font-medium hover:bg-primary/90 disabled:opacity-50"
                 data-testid="button-create-art"
               >
-                {createArtworkMutation.isPending ? "Creating..." : "Create Art"}
+                {createArtworkMutation.isPending ? "Sharing..." : "See My Share"}
               </Button>
             </div>
           </form>
