@@ -40,7 +40,7 @@ export default function Home() {
             <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
               <Palette className="text-primary-foreground" size={16} />
             </div>
-            <h1 className="text-xl font-semibold text-foreground">Thoughtscape</h1>
+            <h1 className="text-xl font-semibold text-foreground">Doug: An Anonymous Space for Men</h1>
           </div>
           <nav className="hidden md:flex items-center space-x-6">
             <button
@@ -67,7 +67,6 @@ export default function Home() {
           </nav>
         </div>
       </header>
-
       {/* Hero Section */}
       <section className="py-16 px-4 text-center gentle-fade">
         <div className="container mx-auto max-w-4xl">
@@ -96,7 +95,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Expression Section */}
       <section ref={expressRef} className="py-16 px-4 bg-muted/30">
         <div className="container mx-auto max-w-6xl">
@@ -123,7 +121,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Stats Section */}
       <section className="py-12 px-4">
         <div className="container mx-auto max-w-4xl">
@@ -149,12 +146,10 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Gallery Section */}
       <section ref={galleryRef}>
         <GallerySection />
       </section>
-
       {/* Features Section */}
       <section className="py-16 px-4">
         <div className="container mx-auto max-w-6xl">
@@ -198,7 +193,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* About Section */}
       <section ref={aboutRef} className="py-16 px-4 bg-card">
         <div className="container mx-auto max-w-4xl">
@@ -258,7 +252,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* CTA Section */}
       <section className="py-16 px-4 bg-primary/5">
         <div className="container mx-auto max-w-4xl text-center">
@@ -275,7 +268,6 @@ export default function Home() {
           </Button>
         </div>
       </section>
-
       {/* Footer */}
       <footer className="border-t border-border bg-muted/30 py-12 px-4">
         <div className="container mx-auto max-w-6xl">
@@ -327,7 +319,6 @@ export default function Home() {
           </div>
         </div>
       </footer>
-
       <SupportWidget />
     </div>
   );
