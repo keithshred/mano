@@ -81,9 +81,7 @@ export default function Home() {
               onClick={() => scrollToSection(expressRef)}
               className="bg-primary text-primary-foreground px-8 py-3 font-medium hover:bg-primary/90"
               data-testid="button-start-expressing"
-            >
-              Start Expressing
-            </Button>
+            >Try It Out</Button>
             <Button
               variant="outline"
               onClick={() => scrollToSection(galleryRef)}
