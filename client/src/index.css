@@ -5,7 +5,7 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(40, 20%, 96%);
+  --background: hsl(40, 15%, 98%);
   --foreground: hsl(220, 15%, 20%);
   --card: hsl(0, 0%, 100%);
   --card-foreground: hsl(220, 15%, 20%);
