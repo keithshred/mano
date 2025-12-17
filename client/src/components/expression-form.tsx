@@ -6,7 +6,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import { Shield } from "lucide-react";
+import { useWallet } from "@/lib/wallet-context";
+import { Shield, Wallet } from "lucide-react";
 
 interface Artwork {
   id: string;
@@ -22,16 +23,25 @@ export function ExpressionForm() {
   const [thoughts, setThoughts] = useState("");
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const { walletAddress } = useWallet();
 
   const createArtworkMutation = useMutation({
     mutationFn: async (text: string) => {
-      const res = await apiRequest("POST", "/api/artworks", { text });
+      const payload: { text: string; walletAddress?: string } = { text };
+      if (walletAddress) {
+        payload.walletAddress = walletAddress;
+      }
+      const res = await apiRequest("POST", "/api/artworks", payload);
       return res.json() as Promise<Artwork>;
     },
     onSuccess: (artwork) => {
+      const message = walletAddress 
+        ? `Your ${artwork.mood} artwork has been created. You earned tokens!`
+        : `Your ${artwork.mood} artwork has been created and added to the gallery.`;
+      
       toast({
         title: "Artwork Created",
-        description: `Your ${artwork.mood} artwork has been created and added to the gallery.`,
+        description: message,
       });
       setThoughts("");
       
@@ -40,6 +50,12 @@ export function ExpressionForm() {
       
       // Invalidate galleries to show new artwork
       queryClient.invalidateQueries({ queryKey: ["/api/artworks"] });
+      
+      // Invalidate wallet queries if wallet is connected
+      if (walletAddress) {
+        queryClient.invalidateQueries({ queryKey: ["/api/wallet/artworks"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/wallet/stats"] });
+      }
     },
     onError: (error: any) => {
       toast({
@@ -89,8 +105,17 @@ export function ExpressionForm() {
             
             <div className="flex items-center justify-between">
               <p className="text-xs text-muted-foreground flex items-center gap-1">
-                <Shield size={12} />
-                Completely anonymous • No data stored
+                {walletAddress ? (
+                  <>
+                    <Wallet size={12} className="text-primary" />
+                    <span className="text-primary">Earning tokens</span> • Wallet connected
+                  </>
+                ) : (
+                  <>
+                    <Shield size={12} />
+                    Completely anonymous • No data stored
+                  </>
+                )}
               </p>
               <Button
                 type="submit"

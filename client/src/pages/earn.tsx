@@ -1,9 +1,9 @@
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useWallet } from "@/lib/wallet-context";
 import { Palette, Wallet, ArrowLeft, TrendingUp, Clock, Coins, Shield, Heart, Sparkles } from "lucide-react";
 
 interface WalletArtwork {
@@ -24,8 +24,7 @@ interface WalletStats {
 }
 
 export default function Earn() {
-  const [walletAddress, setWalletAddress] = useState<string | null>(null);
-  const [isConnecting, setIsConnecting] = useState(false);
+  const { walletAddress, isConnecting, connectWallet, disconnectWallet } = useWallet();
 
   const { data: walletArtworks, isLoading: artworksLoading } = useQuery<WalletArtwork[]>({
     queryKey: ['/api/wallet/artworks', walletAddress],
@@ -46,31 +45,6 @@ export default function Earn() {
     },
     enabled: !!walletAddress,
   });
-
-  const connectWallet = async () => {
-    setIsConnecting(true);
-    
-    try {
-      if (typeof window !== 'undefined' && (window as any).ethereum) {
-        const accounts = await (window as any).ethereum.request({ 
-          method: 'eth_requestAccounts' 
-        });
-        if (accounts.length > 0) {
-          setWalletAddress(accounts[0]);
-        }
-      } else {
-        alert('Please install a Web3 wallet like MetaMask to connect.');
-      }
-    } catch (error) {
-      console.error('Failed to connect wallet:', error);
-    } finally {
-      setIsConnecting(false);
-    }
-  };
-
-  const disconnectWallet = () => {
-    setWalletAddress(null);
-  };
 
   const formatAddress = (address: string) => {
     return `${address.slice(0, 6)}...${address.slice(-4)}`;
