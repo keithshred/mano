@@ -99,7 +99,7 @@ export default function Earn() {
             <ArrowLeft size={16} className="mr-2" />
             Back to Home
           </Link>
-          <h2 className="text-4xl font-serif text-foreground mb-4">Earn Tokens for Your Journey</h2>
+          <h2 className="text-4xl font-serif text-foreground mb-4">Earn Tokens for the Journey</h2>
           <p className="text-lg text-muted-foreground max-w-2xl">
             Connect your wallet to track your emotional evolution and earn tokens for each expression. 
             Your journey toward strength, purpose, and peace has value.
