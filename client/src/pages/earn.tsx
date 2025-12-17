@@ -29,11 +29,21 @@ export default function Earn() {
 
   const { data: walletArtworks, isLoading: artworksLoading } = useQuery<WalletArtwork[]>({
     queryKey: ['/api/wallet/artworks', walletAddress],
+    queryFn: async () => {
+      const res = await fetch(`/api/wallet/artworks?address=${walletAddress}`);
+      if (!res.ok) throw new Error('Failed to fetch artworks');
+      return res.json();
+    },
     enabled: !!walletAddress,
   });
 
   const { data: walletStats } = useQuery<WalletStats>({
     queryKey: ['/api/wallet/stats', walletAddress],
+    queryFn: async () => {
+      const res = await fetch(`/api/wallet/stats?address=${walletAddress}`);
+      if (!res.ok) throw new Error('Failed to fetch stats');
+      return res.json();
+    },
     enabled: !!walletAddress,
   });
 

@@ -88,13 +88,14 @@ function generateColors(sentiment: string, mood: string): string[] {
 
 const thoughtSchema = z.object({
   text: z.string().min(10, "Please share at least a few words about your thoughts"),
+  walletAddress: z.string().optional(),
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Create artwork from thoughts
   app.post("/api/artworks", async (req, res) => {
     try {
-      const { text } = thoughtSchema.parse(req.body);
+      const { text, walletAddress } = thoughtSchema.parse(req.body);
       
       const analysis = analyzeSentiment(text);
       const colors = generateColors(analysis.sentiment, analysis.mood);
@@ -104,6 +105,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         mood: analysis.mood,
         colors,
         intensity: analysis.intensity,
+        walletAddress: walletAddress || null,
       };
 
       const artwork = await storage.createArtwork(artworkData);
@@ -150,6 +152,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(stats);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch stats" });
+    }
+  });
+
+  // Get artworks by wallet address
+  app.get("/api/wallet/artworks", async (req, res) => {
+    try {
+      const walletAddress = req.query.address as string;
+      if (!walletAddress) {
+        return res.status(400).json({ message: "Wallet address required" });
+      }
+      const artworks = await storage.getArtworksByWallet(walletAddress);
+      res.json(artworks);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch wallet artworks" });
+    }
+  });
+
+  // Get wallet stats
+  app.get("/api/wallet/stats", async (req, res) => {
+    try {
+      const walletAddress = req.query.address as string;
+      if (!walletAddress) {
+        return res.status(400).json({ message: "Wallet address required" });
+      }
+      const stats = await storage.getWalletStats(walletAddress);
+      res.json(stats);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch wallet stats" });
     }
   });
 
