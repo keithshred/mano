@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -55,6 +56,13 @@ export default function Home() {
             >
               Gallery
             </button>
+            <Link
+              href="/earn"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+              data-testid="nav-earn"
+            >
+              Earn
+            </Link>
             <button
               onClick={() => scrollToSection(aboutRef)}
               className="text-muted-foreground hover:text-foreground transition-colors"
