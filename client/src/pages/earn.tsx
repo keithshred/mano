@@ -153,6 +153,19 @@ export default function Earn() {
                   {isConnecting ? 'Connecting...' : 'Connect Wallet'}
                 </Button>
                 
+                <p className="text-sm text-muted-foreground text-center">
+                  Don't have a wallet? MetaMask is free and secure.{' '}
+                  <a 
+                    href="https://metamask.io/download/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-primary hover:underline"
+                    data-testid="link-get-wallet"
+                  >
+                    Get a wallet.
+                  </a>
+                </p>
+                
                 <p className="text-xs text-muted-foreground text-center">By connecting, you agree to have your artwork timestamped on-chain. Wallets are unique by number, never your name. You can disconnect at any time.</p>
               </CardContent>
             </Card>
