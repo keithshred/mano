@@ -136,7 +136,7 @@ export function ExpressionForm() {
             <div className="text-accent mt-1">❤️</div>
             <div>
               <h4 className="font-medium text-accent-foreground mb-1">The Masculine Core.</h4>
-              <p className="text-sm text-accent-foreground/80">Your feelings are valid but sharing them takes a choice. This space is a rare place to return you closer to the masculine core: strength, vision, leadership, and most of all: love.</p>
+              <p className="text-sm text-accent-foreground/80">Underneath the waves on the surface rests the masculine core. Sharing it with savage honesty brings you back: Strength, Vision, Leadership, and most of all: Love.</p>
             </div>
           </div>
         </CardContent>
