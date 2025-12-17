@@ -93,7 +93,6 @@ export default function Earn() {
           </nav>
         </div>
       </header>
-
       <main className="container mx-auto max-w-6xl px-4 py-12">
         <div className="mb-8">
           <Link href="/" className="inline-flex items-center text-muted-foreground hover:text-foreground transition-colors mb-4" data-testid="link-back-home">
@@ -154,10 +153,7 @@ export default function Earn() {
                   {isConnecting ? 'Connecting...' : 'Connect Wallet'}
                 </Button>
                 
-                <p className="text-xs text-muted-foreground text-center">
-                  By connecting, you agree to have your artwork timestamped on-chain. 
-                  You can disconnect at any time.
-                </p>
+                <p className="text-xs text-muted-foreground text-center">By connecting, you agree to have your artwork timestamped on-chain. Wallets are unique by number, never your name. You can disconnect at any time.</p>
               </CardContent>
             </Card>
 
@@ -361,7 +357,6 @@ export default function Earn() {
           </CardContent>
         </Card>
       </main>
-
       <footer className="border-t border-border bg-muted/30 py-8 px-4 mt-12">
         <div className="container mx-auto max-w-6xl text-center">
           <p className="text-sm text-muted-foreground">
